@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #050508;
+    color: #c8c8e0;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1a1a2e;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f5c518;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-casino-card border border-casino-border rounded-xl;
+  }
+
+  .btn-primary {
+    @apply bg-casino-gold text-casino-black font-display tracking-widest text-lg px-6 py-3 rounded-lg
+           hover:bg-yellow-400 active:scale-95 transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-ghost {
+    @apply border border-casino-border text-casino-text-dim font-body text-sm px-4 py-2 rounded-lg
+           hover:border-casino-gold hover:text-casino-gold transition-all duration-150;
+  }
+
+  .input-field {
+    @apply bg-casino-dark border border-casino-border rounded-lg px-4 py-2.5
+           text-casino-text font-mono text-sm
+           focus:outline-none focus:border-casino-gold focus:ring-1 focus:ring-casino-gold/30
+           placeholder:text-casino-muted transition-all duration-150;
+  }
+
+  .stat-card {
+    @apply card p-4 flex flex-col gap-1;
+  }
+
+  .label {
+    @apply text-casino-text-dim text-xs uppercase tracking-widest font-body;
+  }
+
+  .value-display {
+    @apply font-mono text-casino-text;
+  }
+}
+
+/* Coin 3D flip */
+.coin-wrapper {
+  perspective: 600px;
+}
+
+.coin {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s;
+}
+
+.coin-face,
+.coin-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-family: 'Bebas Neue', cursive;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.coin-back {
+  transform: rotateY(180deg);
+}
+
+.coin-spinning {
+  animation: fullSpin 0.15s linear infinite;
+}
+
+@keyframes fullSpin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* Grid noise overlay */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 150px;
+}
+
+/* Scanline effect */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Result flash */
+.result-win {
+  animation: glowGreen 0.8s ease-out forwards;
+}
+
+.result-loss {
+  animation: glowRed 0.8s ease-out forwards;
+}
+
+@keyframes glowGreen {
+  0% { box-shadow: 0 0 0 rgba(0,230,118,0); }
+  40% { box-shadow: 0 0 40px rgba(0,230,118,0.5), 0 0 80px rgba(0,230,118,0.2); }
+  100% { box-shadow: 0 0 15px rgba(0,230,118,0.15); }
+}
+
+@keyframes glowRed {
+  0% { box-shadow: 0 0 0 rgba(255,61,87,0); }
+  40% { box-shadow: 0 0 40px rgba(255,61,87,0.5), 0 0 80px rgba(255,61,87,0.2); }
+  100% { box-shadow: 0 0 15px rgba(255,61,87,0.15); }
+}
